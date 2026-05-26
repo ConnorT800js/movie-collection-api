@@ -91,4 +91,31 @@ return ResponseEntity.ok("Pelicula ELiminada");
         return ResponseEntity.ok(movies);
 
     }
+
+    @GetMapping("director/{director}")
+    public ResponseEntity<List<Movie>> getMoviesByDirector(@PathVariable String director){
+        List<Movie> movies=movieService.getMoviesByDirector(director);
+        if(movies.isEmpty()){
+           return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok(movies);
+    }
+    @GetMapping("genre/{genre}")
+    public ResponseEntity<List<Movie>> getMoviesByGenre(@PathVariable String genre){
+            List<Movie> movies=movieService.getMoviesByGenre(genre);
+            if (movies.isEmpty()){
+                return ResponseEntity.notFound().build();
+        }
+            return ResponseEntity.ok(movies);
+    }
+
+    @GetMapping("watched/{watched}")
+    public ResponseEntity<List<Movie>> getMoviesByWatched(@PathVariable Boolean watched){
+        List<Movie> movies=movieService.getMoviesByWatched(watched);
+        if (movies.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+       return ResponseEntity.ok(movies);
+
+    }
 }

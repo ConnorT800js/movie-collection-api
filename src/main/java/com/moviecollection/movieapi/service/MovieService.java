@@ -82,4 +82,15 @@ public class MovieService {
         return movieRepository.findByTitle(title);
 
     }
+
+    public List<Movie> getMoviesByDirector(String director){
+        return movieRepository.findByDirector(director);
+    }
+
+    public List<Movie> getMoviesByGenre(String genre){
+        return movieRepository.findByGenre(genre);
+    }
+    public List<Movie> getMoviesByWatched(Boolean watched){
+        return movieRepository.findByWatched(watched);
+    }
 }
