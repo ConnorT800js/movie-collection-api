@@ -28,6 +28,7 @@ public class Movie {
     @Max(2100)
     private Integer year;
 
+    // Campo que indica si la pelicula ya fue vista
     @NotNull
     private Boolean watched;
 
