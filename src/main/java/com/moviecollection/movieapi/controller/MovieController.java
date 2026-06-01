@@ -5,6 +5,8 @@ import com.moviecollection.movieapi.repository.*;
 import com.moviecollection.movieapi.entity.Movie;
 import com.moviecollection.movieapi.service.MovieService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -28,9 +30,14 @@ public class MovieController {
 
         return movieService.createMovie(movie);
     }
-
+/*
     @GetMapping
     public List<Movie> getAllMovies(){return movieService.getAllMovies();}
+*/
+    @GetMapping
+    public Page<Movie> getAllMovies(@RequestParam(defaultValue = "0")int page, @RequestParam(defaultValue = "5") int size,  @RequestParam(defaultValue = "year") String sortBy){
+        return movieService.getAllMovies(page,size,sortBy);
+    }
 
     /*
     @GetMapping("/{id}")

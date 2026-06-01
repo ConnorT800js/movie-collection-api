@@ -8,17 +8,31 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+
+import org.springframework.data.domain.Sort;
+
+
 @Service
 public class MovieService {
 
     @Autowired
     private MovieRepository movieRepository;
 
-
+/*
     public List<Movie>getAllMovies(){
         return movieRepository.findAll();
         //return ResponseEntity.ok(movieRepository.findAll());
+    }*/
+    public Page<Movie> getAllMovies(int page, int size, String sortBy){
+        Pageable pageable=PageRequest.of(page,size,Sort.by(sortBy));
+        return movieRepository.findAll(pageable);
+
     }
+
+
 /*
     public Movie getMovieById(Long id){
 
